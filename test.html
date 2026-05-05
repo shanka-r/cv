@@ -1,0 +1,37 @@
+<form id="form">
+  <input name="first_name" placeholder="First Name"><br>
+  <input name="last_name" placeholder="Last Name"><br>
+  <input name="email" placeholder="Email"><br>
+  <input name="company" placeholder="Company"><br>
+  <input name="project_type" placeholder="Project Type"><br>
+  <input name="budget" placeholder="Budget"><br>
+  <textarea name="message" placeholder="Message"></textarea><br>
+  <button type="submit">Send</button>
+</form>
+
+<script>
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = {
+    first_name: e.target.first_name.value,
+    last_name: e.target.last_name.value,
+    email: e.target.email.value,
+    company: e.target.company.value,
+    project_type: e.target.project_type.value,
+    budget: e.target.budget.value,
+    message: e.target.message.value
+  };
+
+  const res = await fetch("http://localhost/tf/contact_api.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(form)
+  });
+
+  const data = await res.json();
+  alert(JSON.stringify(data));
+});
+</script>

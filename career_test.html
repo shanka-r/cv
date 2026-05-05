@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Test Form</title>
+
+<style>
+body { font-family: Arial; padding:20px; max-width:500px; margin:auto; }
+input, textarea, select { width:100%; padding:10px; margin-bottom:10px; }
+button { padding:10px; background:#007bff; color:#fff; border:none; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<h2>Career Form (Test)</h2>
+
+<form id="careerForm" enctype="multipart/form-data">
+  <input name="full_name" placeholder="Full Name" required>
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="phone" placeholder="Phone">
+  <input name="location" placeholder="Location">
+  <input name="experience" placeholder="Experience">
+
+  <select name="position">
+    <option value="">Select Position</option>
+    <option>Developer</option>
+    <option>Designer</option>
+  </select>
+
+  <input name="portfolio" placeholder="Portfolio URL">
+
+  <textarea name="cover_letter" placeholder="Cover Letter"></textarea>
+
+  <input type="file" name="resume">
+
+  <button type="submit">Send Application</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+document.getElementById("careerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const result = document.getElementById("result");
+  result.innerText = "Sending...";
+
+  const formData = new FormData(e.target);
+
+  try {
+    const res = await fetch("http://localhost/tf/career_api.php", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    result.innerText = data.msg;
+    result.style.color = data.status === "success" ? "green" : "red";
+
+  } catch (err) {
+    result.innerText = "Server error";
+    result.style.color = "red";
+  }
+});
+</script>
+
+</body>
+</html>
